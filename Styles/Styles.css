@@ -1,51 +1,86 @@
-/* style.css - VERSIÓN MEJORADA */
+/* style.css - VERSIÓN FINAL */
 
+/* 1. CONFIGURACIÓN BASE Y FONDO ANIMADO */
 body {
-    /* Fondo profundo con un "foco" de luz violeta arriba */
     background: radial-gradient(circle at 50% -20%, #4a1e68 0%, #0f0c29 60%, #000000 100%);
-    color: white; /* Texto blanco OBLIGATORIO */
+    background-size: 200% 200%;
+    animation: gradientMove 15s ease infinite; /* Fondo en movimiento suave */
+    color: white;
     font-family: 'Outfit', sans-serif;
     min-height: 100vh;
 }
 
-/* NAVBAR */
-/* NAVBAR ESTILO CRISTAL (GLASSMORPHISM) */
+@keyframes gradientMove {
+    0% { background-position: 50% 0%; }
+    50% { background-position: 50% 100%; }
+    100% { background-position: 50% 0%; }
+}
+
+/* Scroll suave para toda la página */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Ajuste para que el Navbar fijo no tape el contenido al navegar */
+section, header {
+    scroll-margin-top: 100px;
+}
+
+/* 2. NAVBAR GLASSMORPHISM */
 .navbar {
-    /* Blanco muy transparente (0.05) en lugar de oscuro */
     background: rgba(255, 255, 255, 0.05); 
-    
-    /* El desenfoque fuerte es lo que hace que parezca vidrio */
     backdrop-filter: blur(20px); 
-    -webkit-backdrop-filter: blur(20px); /* Para que funcione en Safari/iPhone */
-    
-    /* Borde sutil inferior para definir donde termina el vidrio */
+    -webkit-backdrop-filter: blur(20px);
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    
-    /* Una sombra suave para separarlo del fondo */
     box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease; /* Transición suave para efectos JS */
+}
+
+/* Clase para cuando el navbar hace scroll (opcional para JS) */
+.navbar-scrolled {
+    background: rgba(15, 12, 41, 0.85); /* Se vuelve más oscuro al bajar */
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
 }
 
 .nav-link {
-    color: rgba(255,255,255,0.8) !important;
+    color: rgba(255,255,255,0.7) !important;
     font-weight: 300;
     transition: 0.3s;
+    position: relative;
+}
+
+/* Efecto de línea debajo al hacer hover o activo */
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 5px;
+    left: 0;
+    background-color: #ff00cc;
+    transition: width 0.3s;
+}
+
+.nav-link:hover::after, .nav-link.active::after {
+    width: 100%;
 }
 
 .nav-link:hover, .nav-link.active {
-    color: #ff00cc !important; /* Brillo rosado al pasar el mouse */
+    color: white !important;
     text-shadow: 0 0 10px rgba(255, 0, 204, 0.5);
 }
 
-/* BOTONES NEÓN */
+/* 3. BOTONES Y ELEMENTOS */
 .btn-primary {
     background: linear-gradient(45deg, #ff00cc, #333399);
     border: none;
-    box-shadow: 0 0 20px rgba(255, 0, 204, 0.4); /* El resplandor */
+    box-shadow: 0 0 20px rgba(255, 0, 204, 0.4);
     transition: transform 0.2s;
 }
 
 .btn-primary:hover {
-    transform: translateY(-2px); /* Se levanta un poco */
+    transform: translateY(-2px);
     box-shadow: 0 0 30px rgba(255, 0, 204, 0.6);
 }
 
@@ -55,7 +90,7 @@ body {
     box-shadow: 0 0 15px white;
 }
 
-/* IMAGEN FLOTANTE */
+/* Imagen Flotante */
 .hero-img {
     animation: flotar 4s ease-in-out infinite;
     box-shadow: 0 20px 50px rgba(0,0,0,0.5);
@@ -68,7 +103,7 @@ body {
     100% { transform: translateY(0px); }
 }
 
-/* LAS TARJETAS DE VIDRIO (NUEVO) */
+/* Tarjetas de Vidrio */
 .glass-card {
     background: rgba(255, 255, 255, 0.03);
     backdrop-filter: blur(10px);
@@ -84,71 +119,33 @@ body {
     border-color: rgba(255, 0, 204, 0.3);
 }
 
-/* FOOTER */
+/* 4. FOOTER & SOCIALS */
 footer {
-    background: rgba(0, 0, 0, 0.3); /* Un poco más oscuro que el resto */
+    background: rgba(0, 0, 0, 0.3);
     backdrop-filter: blur(10px);
     border-top: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-footer .btn-outline-light {
-    border-color: rgba(255,255,255,0.2);
-    color: rgba(255,255,255,0.7);
-}
-
-footer .btn-outline-light:hover {
-    background: #ff00cc;
-    border-color: #ff00cc;
-    color: white;
-    box-shadow: 0 0 10px rgba(255, 0, 204, 0.5);
-}
-
-/* ESTILOS PARA LOGOS SOCIALES - VERSIÓN AESTHETIC PRO */
-
 .social-btn {
-    /* 1. Hacemos el círculo más grande y cómodo */
-    width: 55px; 
-    height: 55px;
-    
-    /* 2. Centrado Geométrico Perfecto */
+    width: 45px; 
+    height: 45px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    line-height: 1; /* Truco vital para que el icono no se vaya para arriba o abajo */
-    border-radius: 50%; /* Círculo perfecto */
-    
-    /* 3. Icono grande y nítido */
-    font-size: 1.8rem; /* Antes era 1.5rem */
-    text-decoration: none;
-    
-    /* 4. Estilo Cristal (Glass) */
+    border-radius: 50%;
+    font-size: 1.2rem;
     background: rgba(255, 255, 255, 0.05); 
-    backdrop-filter: blur(5px); /* Desenfoque dentro del botón */
+    backdrop-filter: blur(5px);
     color: white !important; 
     border: 1px solid rgba(255, 255, 255, 0.2); 
-    
-    /* 5. Animación de "Rebote" suave */
-    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
 }
 
-/* Efecto Hover (General) */
 .social-btn:hover {
-    transform: translateY(-8px) scale(1.1); /* Sube más y crece un poquito */
+    transform: translateY(-5px) scale(1.1);
     border-color: transparent;
 }
 
-/* COLORES ESPECÍFICOS */
-.github:hover {
-    background: #24292e !important; /* Color oficial GitHub */
-    box-shadow: 0 10px 20px rgba(0,0,0,0.4);
-}
-
-.instagram:hover {
-    background: linear-gradient(45deg, #f09433, #dc2743, #bc1888) !important;
-    box-shadow: 0 10px 25px rgba(220, 39, 67, 0.5);
-}
-
-.whatsapp:hover {
-    background: #25d366 !important;
-    box-shadow: 0 10px 25px rgba(37, 211, 102, 0.5);
-}
+.github:hover { background: #24292e !important; box-shadow: 0 5px 15px rgba(0,0,0,0.4); }
+.instagram:hover { background: linear-gradient(45deg, #f09433, #dc2743, #bc1888) !important; box-shadow: 0 5px 15px rgba(220, 39, 67, 0.5); }
+.whatsapp:hover { background: #25d366 !important; box-shadow: 0 5px 15px rgba(37, 211, 102, 0.5); }
